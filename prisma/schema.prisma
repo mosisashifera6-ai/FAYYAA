@@ -1,0 +1,206 @@
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Category {
+  id          String   @id @default(uuid())
+  slug        String   @unique
+  icon        String
+  color       String
+  titleEn     String
+  titleOm     String
+  titleAm     String
+  descEn      String
+  descOm      String
+  descAm      String
+  createdAt   DateTime @default(now())
+}
+
+model Disease {
+  id                String   @id @default(uuid())
+  slug              String   @unique
+  categorySlug      String
+  bodySystem        String
+  severity          String   // low, moderate, high, critical
+  isFeatured        Boolean  @default(false)
+  views             Int      @default(0)
+  
+  // Localized Titles
+  titleEn           String
+  titleOm           String
+  titleAm           String
+  
+  summaryEn         String
+  summaryOm         String
+  summaryAm         String
+
+  simpleDescEn      String
+  simpleDescOm      String
+  simpleDescAm      String
+
+  causesEn          String
+  causesOm          String
+  causesAm          String
+
+  riskFactorsEn     String
+  riskFactorsOm     String
+  riskFactorsAm     String
+
+  symptomsEn        String
+  symptomsOm        String
+  symptomsAm        String
+
+  transmissionEn    String?
+  transmissionOm    String?
+  transmissionAm    String?
+
+  diagnosisEn       String
+  diagnosisOm       String
+  diagnosisAm       String
+
+  treatmentEn       String
+  treatmentOm       String
+  treatmentAm       String
+
+  preventionEn      String
+  preventionOm      String
+  preventionAm      String
+
+  complicationsEn   String
+  complicationsOm   String
+  complicationsAm   String
+
+  emergencySignsEn  String
+  emergencySignsOm  String
+  emergencySignsAm  String
+
+  // JSON stringified fields for complex structures
+  mythsFactsJson    String   @default("[]")
+  faqsJson          String   @default("[]")
+  
+  videoUrl          String?
+  audioUrl          String?
+  animationSlug     String?
+
+  medicalReviewer   String
+  lastReviewed      String
+  sourcesJson       String   @default("[]")
+
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
+
+model Symptom {
+  id                String   @id @default(uuid())
+  slug              String   @unique
+  bodySystem        String
+  isEmergency       Boolean  @default(false)
+
+  nameEn            String
+  nameOm            String
+  nameAm            String
+
+  descEn            String
+  descOm            String
+  descAm            String
+
+  simpleDescEn      String
+  simpleDescOm      String
+  simpleDescAm      String
+
+  causesEn          String
+  causesOm          String
+  causesAm          String
+
+  warningSignsEn    String
+  warningSignsOm    String
+  warningSignsAm    String
+
+  whenToSeekCareEn  String
+  whenToSeekCareOm  String
+  whenToSeekCareAm  String
+
+  selfCareEn        String
+  selfCareOm        String
+  selfCareAm        String
+
+  associatedDiseaseSlugsJson String @default("[]")
+
+  createdAt         DateTime @default(now())
+}
+
+model NutritionTopic {
+  id                String   @id @default(uuid())
+  slug              String   @unique
+  ethiopianContext  Boolean  @default(true)
+  localFoodsJson    String   @default("[]")
+
+  titleEn           String
+  titleOm           String
+  titleAm           String
+
+  summaryEn         String
+  summaryOm         String
+  summaryAm         String
+
+  benefitsEn        String
+  benefitsOm        String
+  benefitsAm        String
+
+  guidelinesEn      String
+  guidelinesOm      String
+  guidelinesAm      String
+
+  recommendationsEn String
+  recommendationsOm String
+  recommendationsAm String
+
+  mythsFactsJson    String   @default("[]")
+
+  createdAt         DateTime @default(now())
+}
+
+model FirstAidTopic {
+  id                String   @id @default(uuid())
+  slug              String   @unique
+  icon              String
+  isUrgent          Boolean  @default(false)
+
+  titleEn           String
+  titleOm           String
+  titleAm           String
+
+  overviewEn        String
+  overviewOm        String
+  overviewAm        String
+
+  warningEn         String
+  warningOm         String
+  warningAm         String
+
+  stepsJson         String   @default("[]")
+  emergencyNoticeEn String
+  emergencyNoticeOm String
+  emergencyNoticeAm String
+
+  createdAt         DateTime @default(now())
+}
+
+model Facility {
+  id                 String   @id @default(uuid())
+  name               String
+  type               String   // Hospital, Clinic, Pharmacy, Health Center
+  region             String
+  city               String
+  address            String
+  phone              String
+  emergencyAvailable Boolean  @default(false)
+  servicesJson       String   @default("[]")
+  verified           Boolean  @default(true)
+  createdAt          DateTime @default(now())
+}
